@@ -5,13 +5,15 @@ Power BI semantic model and report on the health, replacement priorities and reg
 </p>
 
 <p align="center">
-<img src="https://img.shields.io/badge/Power%20BI-PBIP-0F766E" alt="Power BI PBIP">
+<img src="https://img.shields.io/badge/Power%20BI-Report-0F766E" alt="Power BI">
 <img src="https://img.shields.io/badge/DAX-214%20measures-0F766E" alt="DAX">
 <img src="https://img.shields.io/badge/Power%20Query-M-0F766E" alt="Power Query">
 <img src="https://img.shields.io/badge/Data-100%25%20synthetic-E8590C" alt="Synthetic data">
 </p>
 
 > **All data in this repository is synthetic.** It was generated to look like the real operations of a multi-country operator, with realistic problems built in (untested batteries, missing dates, duplicate serial numbers, undocumented changes). No real company data is used.
+
+**[Watch the 1-minute report demo](video/report_demo.mp4)** (the four pages, with filters and tooltips).
 
 ![Overview page](images/page1_overview.png)
 
@@ -44,7 +46,7 @@ Key insights and recommendations focus on the following areas:
 | **Batteries tested in the last 12 months** | 335 of 778 in service (43%). 443 have no recent test: 249 were tested more than a year ago and 194 have never been tested |
 | **Batteries below 80% SoH** | 87 (26% of those tested), down from 94 last year |
 | **Priority batteries (condition score 65 or more)** | 45, about **$145k** to replace, 22% of the 2026 CAPEX budget. 8 are at critical (class A) sites |
-| **Cost of waiting** | $7.2k per reactive replacement against $4.2k planned, **+73%** |
+| **Cost of waiting** | $7,206 per reactive replacement against $4,154 planned, **+73%** |
 | **Undocumented asset changes** | 25 of 168 in the last 12 months (15%) |
 | **Real cost of failures** | $737k for 164 failures. 57% have a preventable cause. A preventable failure costs $5,800 on average, against $2,736 for the others |
 
@@ -243,13 +245,13 @@ Three questions stay separate on purpose: how bad is the battery (condition), ho
 
 ![Cost of waiting for a failure](images/charts/p2_cost_of_waiting.png)
 
-- **Waiting for a failure costs 73% more.** A replacement costs $4,154 on average when planned and $7,206 after a failure (averages over the whole history, rounded to $4.2k and $7.2k elsewhere). The extra $3,052 comes from a more expensive emergency purchase ($1,298), penalties paid to the tenants for the outage ($1,219) and an emergency visit to the site ($535). The higher purchase price is an assumption of the synthetic data (express delivery, no negotiated price).
+- **Waiting for a failure costs 73% more.** A replacement costs $4,154 on average when planned and $7,206 after a failure (averages over the whole history). The extra $3,052 comes from a more expensive emergency purchase ($1,298), penalties paid to the tenants for the outage ($1,219) and an emergency visit to the site ($535). The higher purchase price is an assumption of the synthetic data (express delivery, no negotiated price).
 
 ### Governance
 
 ![Governance KPIs](images/charts/p3_kpi_tiles.png)
 
-- **The asset register is 87% complete.** This only measures the presence of the commissioning date: (2,276 assets in service - 306 without a date) / 2,276 = 86.6%. Serial numbers are tracked separately below. Approvals take 9.2 days on average, and 25 of the 168 changes made in the last 12 months have no approval on record.
+- **The asset register is 86.6% complete on commissioning dates** (about 87%): (2,276 assets in service - 306 without a date) / 2,276. This measures only that date. Serial numbers are tracked separately below. Approvals take 9.2 days on average, and 25 of the 168 changes made in the last 12 months have no approval on record.
 
 ![Asset changes by month](images/charts/p3_changes_by_month.png)
 
@@ -314,7 +316,7 @@ What the Group could do, in plain terms.
 
 ### Failures
 
-- **Replace old batteries before they fail.** Batteries at the end of their life are a third of the failure cost. A planned replacement costs about $4.2k against $7.2k after a failure, so each early replacement saves about $3k.
+- **Replace old batteries before they fail.** Batteries at the end of their life are a third of the failure cost. A planned replacement costs $4,154 on average against $7,206 after a failure, so each early replacement saves about $3,000.
 - **Add fuel filter and starter checks to the generator routine.** 10 fuel and filter failures cost $66k in one year.
 - **Get ready for the hot season in May.** Service the cooling, fans and air conditioning before June, when failures double.
 - **Protect rectifiers and solar controllers against power surges,** and monitor remotely the failures that cannot be prevented.
@@ -358,16 +360,15 @@ What the Group could do, in plain terms.
 | Data preparation | Power Query (M), parameters `DataFolder` and `SnapshotDate` |
 | Semantic model | TMDL, constellation of star schemas (4 shared dimensions, 7 fact tables), 214 DAX measures in display folders |
 | Report | PBIR, four pages, custom theme, SVG data bars in tables |
-| Version control | PBIP format, so the model and report are text files that diff cleanly |
+| Delivery | Screenshots and a one-minute demo video; the synthetic CSV files are in the `data` folder |
 
 ---
 
-## How to Run
+## How to Explore
 
-1. Clone or download this repository.
-2. Open `Portfolio/Portfolio.pbip` in **Power BI Desktop** (enable the PBIR preview feature if asked).
-3. In **Transform data > Manage parameters**, set `DataFolder` to the full path of the `data` folder.
-4. Click **Refresh**. `SnapshotDate` is set to 2026-11-30.
+1. **Watch the report:** the [1-minute demo](video/report_demo.mp4) walks through the four pages, the filters and the tooltips. The page screenshots are in the Insights section above.
+2. **Use the data:** the nine synthetic CSV files are in the [`data`](data) folder, with a description of every table and column in [`data/README.md`](data/README.md). They can be loaded in Power BI, Excel or Python.
+3. **Read the method:** the data model, the condition score and the assumptions are explained above, so the numbers can be checked against the CSV files.
 
 ---
 
@@ -376,12 +377,9 @@ What the Group could do, in plain terms.
 ```
 .
 ├── README.md
-├── images/                  Screenshots and ERD
-└── Portfolio/
-    ├── Portfolio.pbip
-    ├── Portfolio.SemanticModel/   Tables, relationships, measures (TMDL)
-    ├── Portfolio.Report/          Pages, visuals, theme (PBIR)
-    └── data/                      Nine synthetic CSV files
+├── images/                  Screenshots, charts and ERD
+├── video/                   One-minute demo of the report
+└── data/                    Nine synthetic CSV files and their description
 ```
 
 ---
@@ -395,6 +393,6 @@ What the Group could do, in plain terms.
 
 ## About
 
-Built by **Dagan**, energy engineer with 10+ years of experience across critical energy and telecom infrastructure (150+ sites), working on data analysis and decision support for maintenance and replacement planning.
+Built by **Yazi**, energy engineer with 10+ years of experience across critical energy and telecom infrastructure (150+ sites), working on data analysis and decision support for maintenance and replacement planning.
 
-[LinkedIn](https://www.linkedin.com/) · Questions and feedback are welcome through issues.
+[LinkedIn](https://www.linkedin.com/in/yazi-houss-56a3bb429/) · Questions and feedback are welcome through issues.
