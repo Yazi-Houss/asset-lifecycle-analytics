@@ -4,12 +4,7 @@
 Power BI semantic model and report on the health, replacement priorities and register quality of the energy assets of a multi-OpCo telecom infrastructure group.
 </p>
 
-<p align="center">
-<img src="https://img.shields.io/badge/Power%20BI-Report-0F766E" alt="Power BI">
-<img src="https://img.shields.io/badge/DAX-214%20measures-0F766E" alt="DAX">
-<img src="https://img.shields.io/badge/Power%20Query-M-0F766E" alt="Power Query">
-<img src="https://img.shields.io/badge/Data-100%25%20synthetic-E8590C" alt="Synthetic data">
-</p>
+
 
 > **All data in this repository is synthetic.** It was generated to look like the real operations of a multi-country operator, with realistic problems built in (untested batteries, missing dates, duplicate serial numbers, undocumented changes). No real company data is used.
 
