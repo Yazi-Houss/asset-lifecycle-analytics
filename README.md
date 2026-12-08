@@ -301,7 +301,7 @@ The **real cost** of a failure is everything it costs: the penalty paid to the t
 
 ## Recommendations
 
-What the Group could do, in plain terms.
+What the Group could do.
 
 ### Asset health
 
