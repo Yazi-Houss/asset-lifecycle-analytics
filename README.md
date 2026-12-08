@@ -4,7 +4,12 @@
 Power BI semantic model and report on the health, replacement priorities and register quality of the energy assets of a multi-OpCo telecom infrastructure group.
 </p>
 
-
+<p align="center">
+<img src="https://img.shields.io/badge/Power%20BI-Report-0F766E" alt="Power BI">
+<img src="https://img.shields.io/badge/DAX-214%20measures-0F766E" alt="DAX">
+<img src="https://img.shields.io/badge/Power%20Query-M-0F766E" alt="Power Query">
+<img src="https://img.shields.io/badge/Data-100%25%20synthetic-E8590C" alt="Synthetic data">
+</p>
 
 > **All data in this repository is synthetic.** It was generated to look like the real operations of a multi-country operator, with realistic problems built in (untested batteries, missing dates, duplicate serial numbers, undocumented changes). No real company data is used.
 
@@ -165,6 +170,7 @@ The data is synthetic, but its orders of magnitude are checked against public fi
 
 Notes on the comparison:
 
+- **What is calibrated:** the public figures set the level of availability (uptime, downtime, tenants per site). They are not used for prices.
 - **Downtime is slightly lower here** because the project counts only downtime caused by equipment failures (batteries, generators, rectifiers, solar, UPS, shelters), while the public figure covers every cause, including grid and fibre outages.
 - **Public sources:** Helios Towers [FY2025 results](https://www.heliostowers.com/media/pk3lowr4/ht-fy-25-rns-front-half-vfinal.pdf) and [annual report 2025](https://www.heliostowers.com/media/xsah0cdh/helios-towers-annual-report-2025-interactive.pdf). Helios Towers is used only as a public reference. This project does not use its data.
 - **Built-in problems:** the generator adds the issues that real registers show: batteries not tested for a long time or never, inconsistent model names, missing commissioning dates, duplicate serial numbers, changes without approval.
@@ -329,6 +335,17 @@ What the Group could do, in plain terms.
 - **SoH threshold:** a battery is considered at end of life below 80% of rated capacity, in line with IEEE 1188 practice for lead-acid batteries.
 - **Autonomy (backup time)** is measured capacity x 48 V x 0.8 (usable share) divided by the site load. Load changes autonomy, not the ageing rate, in this dataset.
 - **Replacement cost:** $14 per Ah for VRLA, $32 per Ah for Li-ion (`cost_reference.csv`).
+- **Cost assumptions.** All costs are illustrative assumptions, not real market prices. The point of the project is the method, not the dollar amounts. They are stored in the data files (`interventions.csv`, `failures.csv`, `cost_reference.csv`), so an organisation can replace them with its own figures and the indicators are recalculated.
+
+  | Item | Average per replacement |
+  |---|---|
+  | Planned replacement | $4,154 |
+  | Emergency purchase (after a failure) | +$1,298 |
+  | Penalties paid to tenants for the outage | +$1,219 |
+  | Emergency site visit | +$535 |
+  | **Replacement after a failure** | **$7,206 (+73%)** |
+
+- **Sensitivity of the 73%.** The extra cost after a failure comes from the three lines above. If those three extras were half as large, waiting would still cost about 37% more. Without the penalties it would be about 44% more, and with only the emergency visit about 13% more.
 - **Windows:** "last 12 months" ends on the snapshot date; the comparison uses the same window one year earlier.
 - **Undocumented change:** a change with no approval record. **Duplicate serial:** the same serial number on more than one asset.
 - **Preventable cause:** a failure cause that planned maintenance or replacement can avoid (battery end of life, ageing, wear, fuel filters, fans, cooling, starter and battery module faults). **Real cost of a failure:** SLA penalty + emergency call-out + repair or replacement cost.
@@ -343,7 +360,7 @@ What the Group could do, in plain terms.
 - Battery ageing in the dataset depends on age, site load and grid quality, not on temperature. Real fleets also show a strong heat effect (hotter shelters age batteries faster), so climate is deliberately left out of the analysis.
 - Downtime counts equipment failures only, so uptime is slightly better than a real operator's.
 - Failure causes, durations and repair costs per equipment type are simulated from plausible rates and seasonal effects (more failures in the hot months), not measured. Emergency call-out cost varies by region (distance) and equipment type.
-- The replacement cost premium after a failure is an assumption, not a measured value.
+- The replacement cost premium after a failure is an assumption, not a measured value. It depends on penalties and on how critical the site is: for a non-critical, redundant asset, running to failure can be cheaper than replacing early.
 
 ---
 
@@ -364,6 +381,9 @@ What the Group could do, in plain terms.
 1. **Watch the report:** the [1-minute demo](video/report_demo.mp4) walks through the four pages, the filters and the tooltips. The page screenshots are in the Insights section above.
 2. **Use the data:** the nine synthetic CSV files are in the [`data`](data) folder, with a description of every table and column in [`data/README.md`](data/README.md). They can be loaded in Power BI, Excel or Python.
 3. **Read the method:** the data model, the condition score and the assumptions are explained above, so the numbers can be checked against the CSV files.
+4. **Apply it to your own data:** the data structure is documented, so the same approach can be applied to your own asset data.
+5. **Method guide (PDF):** a 4-page guide with the data model, indicator definitions, step-by-step build and common mistakes is available on request. Message me on LinkedIn.
+6. **The Power BI file** is available on request.
 
 ---
 
